@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>一键安装多个微信</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-mark">W</div>
+      <div><h1>一键安装多个微信</h1><p>在一台电脑上管理多个微信实例</p></div>
+      <span class="system-pill" id="system">正在检测系统…</span>
+    </header>
+
+    <section class="status-card">
+      <div class="status-icon" id="status-icon">…</div>
+      <div class="status-copy"><strong id="status-title">正在检查微信环境</strong><p id="status-message">正在检测系统和微信安装位置。</p></div>
+      <button class="text-button" id="refresh">重新检测</button>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><h2>创建微信实例</h2><p>原版微信会保留不动；这里只创建额外实例。</p></div></div>
+      <div class="count-row"><span>新增实例数量</span><div class="segmented"><button data-count="1" class="selected">1 个</button><button data-count="2">2 个</button></div></div>
+      <div id="instances" class="instances"></div>
+    </section>
+
+    <section class="panel uninstall-panel">
+      <div class="section-heading"><div><h2>卸载微信实例</h2><p>自动识别本机微信多开副本，不限于由本工具创建；原版微信不会出现在这里。</p></div></div>
+      <div id="uninstall-list" class="uninstall-list"><p class="empty-list">正在读取可卸载实例…</p></div>
+    </section>
+
+    <section class="notice">
+      <strong>安装前须知</strong>
+      <ul id="platform-notes">
+        <li>请使用不同的微信账号登录各个实例。</li>
+      </ul>
+    </section>
+
+    <footer class="actions">
+      <span id="selection-summary">准备创建 1 个额外实例</span>
+      <button id="install" class="primary" disabled>一键安装</button>
+    </footer>
+    <section id="result" class="result hidden" aria-live="polite"></section>
+    <p class="footer-note">非微信官方软件。仅管理本工具创建的副本或快捷方式，不会读取或上传聊天记录、账号凭据。</p>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
